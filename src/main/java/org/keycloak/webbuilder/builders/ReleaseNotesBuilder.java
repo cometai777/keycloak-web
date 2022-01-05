@@ -1,12 +1,9 @@
 package org.keycloak.webbuilder.builders;
 
-import org.keycloak.webbuilder.Context;
 import org.keycloak.webbuilder.Versions;
 
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
@@ -25,7 +22,8 @@ public class ReleaseNotesBuilder extends AbstractBuilder {
         Map<String, Object> attributes = new HashMap<>();
 
         attributes.put("project_buildType", "latest");
-        attributes.put("leveloffset", "1");
+        attributes.put("leveloffset", "2");
+        attributes.put("fragment", "yes");
 
         attributes = context.asciiDoctor().parseAttributes(new URL(DOCUMENT_ATTRIBUTES_URL), attributes);
 
@@ -33,12 +31,13 @@ public class ReleaseNotesBuilder extends AbstractBuilder {
 
         for (Versions.Version v : context.versions()) {
             try {
-                String fileName = v.getVersion().replace(".", "_");
-                URL url = new URL(BASE_URL + "release_notes/topics/" + fileName + ".adoc");
+                URL url = new URL(BASE_URL + "release_notes/topics/" + v.getVersion().replace(".", "_") + ".adoc");
 
-                context.asciiDoctor().writeFile(attributes, url, context.getTmpDir(), fileName + ".ftl");
+                String fileName = "release-notes-" + v.getVersion().replace(".", "_") + ".html";
 
-                v.setReleaseNotes("target/tmp/" + fileName + ".ftl");
+                context.asciiDoctor().writeFile(attributes, url, context.getTmpDir(), fileName);
+
+                v.setReleaseNotes("target/tmp/" + fileName);
 
                 printStep("created", v.getVersion());
             } catch (FileNotFoundException e) {

@@ -9,7 +9,7 @@
         <ul class="nav navbar-nav">
             <#list guides.categories as c>
             <li>
-                <a class="nav-link" href="#${c.id}">${c.label}</a>
+                <a class="nav-link" href="#${c.id}">${c.title}</a>
             </li>
             </#list>
         </ul>
@@ -25,9 +25,9 @@
     <div class="container">
         <#list guides.categories as c>
             <div class="row guide-category" id="${c.id}">
-                <h2>${c.label}</h2>
+                <h2>${c.title}</h2>
                 <#list guides.getGuides(c) as g>
-                <#if g.tileVisible>
+                <#if g.tileVisible && !g.snapshot>
                     <div class="col-sm-4">
                         <div class="card shadow-sm mb-4">
                             <div class="card-body">

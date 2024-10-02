@@ -1,3 +1,5 @@
+import Keycloak from './keycloak.js';
+
 function init() {
     document.getElementById('config-form').onsubmit = function() {
         updateConfig();
@@ -76,4 +78,4 @@ function loadConfig() {
 }
 
 window.onhashchange = init;
-window.onload = init;
+init();
